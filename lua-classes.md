@@ -27,4 +27,5 @@ local calendar = game.get_calendar_turn()
 local milk = item("milk", calendar:get_turn(), 1)
 g:handle_liquid(milk)
 ```
+この関数の本体は[game.cpp](https://github.com/CleverRaven/Cataclysm-DDA/blob/master/src/game.cpp)にあります。
 ***

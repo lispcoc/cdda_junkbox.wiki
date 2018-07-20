@@ -531,6 +531,34 @@ OPTIONALと書かれているのは必ずしも設定する必要のないもの
 意欲への影響。高いほど意欲が上昇し、負の値なら意欲が下がる。
 
 ### 応用編:容器(CONTAINER)
+
+#### contains
+```javascript
+"contains": 200,
+```
+容積。volumeと指定方法は同じ。
+
+#### seals
+```javascript
+"seals": false,
+```
+再密封可能か。falseの場合は手に持たないと液体を装填することができない。<br>
+省略するとfalseが設定される。
+
+#### seals
+```javascript
+"watertight": false,
+```
+水密性。falseの場合は液体を装填することができない。<br>
+省略するとfalseが設定される。
+
+#### seals
+```javascript
+"preserves": false,
+```
+保存性。trueの場合は中に入っているものの腐敗が進まなくなる。<br>
+省略するとfalseが設定される。
+
 ### 応用編:銃器(GUN)
 ### 応用編:銃器MOD(GUNMOD)
 ### 応用編:ツール(TOOL)

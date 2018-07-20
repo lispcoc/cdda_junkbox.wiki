@@ -327,6 +327,7 @@ OPTIONALと書かれているのは必ずしも設定する必要のないもの
 "covers" : ["LEGS", "TORSO"],
 ```
 使えるフラグは以下。
+
 |フラグ|部位|
 |-----|-----|
 |ARMS |両腕。`["ARM_L", "ARM_R"]`に同じ。|
@@ -387,7 +388,148 @@ OPTIONALと書かれているのは必ずしも設定する必要のないもの
 パワーアーマーであるかどうか。パワーアーマーの効果は別の項に記載するのでそちらを参照。
 
 ### 応用編:書物(BOOK)
+#### max_level
+```javascript
+"max_level" : 5,
+```
+学習できるスキルの最大レベル。
+#### intelligence
+```javascript
+"intelligence" : 11,
+```
+必要とされる知性。この値に達していないと読解時間にペナルティを受ける。
+
+#### time
+```javascript
+"time" : 35,
+```
+1回あたりの読解時間。単位は分。<br>
+例の通りなら速度が普通(100)で知性が標準的な場合、1回の読書に35分かかる。
+
+#### fun
+```javascript
+"fun" : -2,
+```
+読書1回あたりに得られる意欲。負の値にすると読み進めるほどどんどん意欲が下がっていく。<br>
+
+#### skill
+```javascript
+"skill" : "computer",
+```
+読むことで成長するスキル。
+
+#### chapters
+```javascript
+"chapters" : 4,
+```
+章の数。1回の読書で1消費され、0になると意欲の上昇が半分になる。
+
+#### use_action
+```javascript
+"use_action" : "MA_MANUAL",
+```
+使用した際の動作。どのような種類があるかは後程解説する。<br>
+書物に関してはMA_MANUAL以外は設定しないほうが無難かもしれない。
+
+#### required_level
+```javascript
+"required_level" : 2
+```
+要求スキルレベル。この値に達していないと本からスキルを学ぶことはできない。<br>
+レシピを学ぶぶんには足りてなくても問題ない。
+
 ### 応用編:消耗品(COMESTIBLE)
+#### addiction_type
+```javascript
+"addiction_type" : "crack",
+```
+依存性。設定されていると使用した際に依存性が現れることがある。
+
+|設定値|内容|
+|-----|-----|
+|alcohol|アルコール。酒類など。|
+|amphetamine|アンフェタミン。メタンフェタミンなど。|
+|caffeine|カフェイン。コーヒー、カフェイン材など。|
+|cocaine|コカイン。|
+|crack|高純度コカイン|
+|nicotine|ニコチン。煙草など。|
+|opiate|ケシ。|
+|sleeping pill|睡眠薬。|
+
+#### spoils_in
+```javascript
+"spoils_in" : 0
+```
+保存期間。設定期間が過ぎると腐敗する。0に設定すると腐敗しなくなる。
+
+#### use_action
+```javascript
+"use_action" : "CRACK",
+```
+使用した際の動作。どのような種類があるかは後程解説する。<br>
+
+#### stim
+```javascript
+"stim" : 40,
+```
+興奮作用。一定時間ステータスが上昇する。数値が高いほど効果が大きい。
+
+#### comestible_type
+```javascript
+"comestible_type" : "MED",
+```
+種別。ゲーム中での分類に使われる。<br>
+飲料(DRINK),食品(FOOD),薬品(MED)の三種類。
+
+#### quench
+```javascript
+"quench" : 0,
+```
+湿潤。高ければ使用した際に渇きが満たされる。負の値にすると逆に喉が渇く。
+
+#### healthy
+```javascript
+"healthy" : -2,
+```
+健康度への補正。健康度の下がるものばかり食べているとHPの回復が遅くなったり病気になりやすくなったりする。<br>
+公式ドキュメントのバージョンによっては"heal"とか書かれてたりするがこれは間違い。
+
+#### addiction_potential
+```javascript
+"addiction_potential" : 80,
+```
+依存症になる確率。
+
+#### nutrition
+```javascript
+"nutrition" : 0,
+```
+栄養。高いほど空腹が満たされる。
+
+#### tool
+```javascript
+"tool" : "apparatus",
+```
+使用するのに必要なアイテムのID。
+
+#### charges
+```javascript
+"charges" : 4,
+```
+スポーン時の残り使用回数。
+
+#### stack_size
+```javascript
+"stack_size" : 8,
+```
+最大使用回数。省略するとchargesの値が使われる。
+
+#### stack_size
+```javascript
+"fun" : 50
+```
+意欲への影響。高いほど意欲が上昇し、負の値なら意欲が下がる。
+
 ### 応用編:容器(CONTAINER)
 ### 応用編:銃器(GUN)
 ### 応用編:銃器MOD(GUNMOD)

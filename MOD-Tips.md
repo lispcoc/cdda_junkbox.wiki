@@ -316,6 +316,76 @@ OPTIONALと書かれているのは必ずしも設定する必要のないもの
 指定した弾倉ベルトに繋ぐことができる？
 
 ### 応用編:防具(ARMOR)
+防具の防御力は直接指定することはできず、アイテムの素材(materials)のデータと素材の厚さ(Material_thickness)などで自動的に決定される。<br>
+[計算機](https://lispcoc.github.io/cdda_junkbox/tools/calculate_armor.html)があるのでそちらを使用して確認するとよい。
+#### covers
+```javascript
+"covers" : ["FEET"],
+```
+着用部位。上下一体のスーツなど、以下のように複数指定することも可能。
+```javascript
+"covers" : ["LEGS", "TORSO"],
+```
+使えるフラグは以下。
+|フラグ|部位|
+|-----|-----|
+|ARMS |両腕。`["ARM_L", "ARM_R"]`に同じ。|
+|ARM_L|左腕。|
+|ARM_R|右腕。|
+|EYES|目。|
+|FEET|両足。`["FOOT_L", "FOOT_R"]`に同じ。|
+|FOOT_L|左足。|
+|FOOT_R|右足。|
+|HANDS|両手。`["HAND_L", "HAND_R"]`に同じ。|
+|HAND_L|左手。|
+|HAND_R|右手。|
+|HEAD|頭部。|
+|LEGS|両脚。`["LEG_L", "LEG_R"]`に同じ。|
+|LEG_L|左足。|
+|LEG_R|右足。|
+|MOUTH|口。|
+|TORSO|胴体。|
+
+#### storage
+```javascript
+"storage" : 0,
+```
+収納。着用中はこの値だけ収納が増加する。書き方はvolumeと同じ。
+#### warmth
+```javascript
+"warmth" : 10,
+```
+暖かさ。
+#### environmental_protection
+```javascript
+"environmental_protection" : 0,
+```
+環境防護。煙などの影響を防ぐほか、この値は火、酸、電撃耐性などにも影響する。
+#### encumbrance
+```javascript
+"encumbrance" : 0,
+```
+動作制限。高いと着用部位に応じてペナルティが発生。<br>
+#### coverage
+```javascript
+"coverage" : 80,
+```
+被覆率。着用部位に攻撃が命中した際、防具が攻撃を防ぐ確率。<br>
+高ければそれだけ攻撃を防ぐが、同時に破損しやすくもなる。
+
+#### material_thickness
+```javascript
+"material_thickness" : 1 
+```
+素材の厚さ。単位はmmらしい。<br>
+防御力を決定する最重要パラメータであり、基本的にこの値に防御力が比例すると考えて間違いない。
+
+#### power_armor
+```javascript
+"power_armor" : false,
+```
+パワーアーマーであるかどうか。パワーアーマーの効果は別の項に記載するのでそちらを参照。
+
 ### 応用編:書物(BOOK)
 ### 応用編:消耗品(COMESTIBLE)
 ### 応用編:容器(CONTAINER)

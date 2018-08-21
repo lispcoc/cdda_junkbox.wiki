@@ -8,7 +8,7 @@ function get_item_on_floor(p)
             local tpoint = tripoint(p.x + delta_x, p.y + delta_y, p.z)
             local stack = map:i_at(tpoint)
             local iter = stack:cppbegin()
-            while iter ~= stack:cppend() and not corpse do
+            while iter ~= stack:cppend() do
                 local tmp = iter:elem()
                 if tmp:is_corpse() then
                     if tmp:get_mtype():get_meat_itype() == "human_flesh" then
